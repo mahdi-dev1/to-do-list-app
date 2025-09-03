@@ -1,0 +1,308 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #FBF3D5;
+  /* soft creamy base */
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* App Container */
+.app-container {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Title */
+.app-container h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  color: #D6A99D;
+  /* warm coral tone */
+}
+
+/* Input Section */
+.input-section {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#task-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid #D6DAC8;
+  /* sage-gray border */
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s;
+}
+
+#task-input:focus {
+  border-color: #9CAFAA;
+  /* cool green-gray focus */
+}
+
+#add-task-btn {
+  padding: 0.75rem 1rem;
+  background: #D6A99D;
+  /* button coral */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#add-task-btn:hover {
+  background: #C1908B;
+  /* slightly darker coral */
+}
+
+/* Filter Buttons */
+.filter-section {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  background: #D6DAC8;
+  /* soft sage-gray */
+  border: none;
+  padding: 0.5rem 1rem;
+  margin: 0 0.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #9CAFAA;
+  /* highlight with green-gray */
+  color: #fff;
+}
+
+/* Hint */
+.hint {
+  font-size: 0.9rem;
+  color: #9CAFaa;
+  font-style: italic;
+  margin-bottom: 0.8rem;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+
+
+/* Task List */
+.task-list {
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.6rem;
+  border-bottom: 1px solid #d6dac8;
+  gap: 0.5rem;
+  background: #FBF3D5;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-list li:hover {
+  transform: scale(1.02);
+  background: #D6DAC8;
+  transform: scale(1.02);
+}
+
+.task-list li.completed span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* Edit and Delete Buttons */
+.edit-btn,
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.edit-btn {
+  color: #9CAFaa;
+}
+
+.edit-btn:hover {
+  color: #D6A99D;
+}
+
+.delete-btn {
+  color: #D6A99D;
+}
+
+.delete-btn:hover {
+  color: #9CAFaa;
+}
+
+/* Footer */
+.footer {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+
+/* Dark Mode Button*/
+#dark-mode-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+
+/* default (light mode) */
+/* Hide one of the icons depending on mode */
+body.light-mode #dark-mode-toggle .light-icon {
+  display: none;
+}
+
+body.light-mode #dark-mode-toggle .dark-icon {
+  display: inline;
+}
+
+/* dark mode */
+body.dark-mode #dark-mode-toggle .dark-icon {
+  display: none;
+}
+
+body.dark-mode #dark-mode-toggle .light-icon {
+  display: inline;
+}
+
+/* DARK MODE */
+body.dark-mode {
+  background: #2b2b2b;
+  color: #f1f1f1;
+}
+
+body.dark-mode .app-container {
+  background: #3a3a3a;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #task-input {
+  background: #555;
+  color: #fff;
+  border: 1px solid #777;
+}
+
+body.dark-mode .task-list li {
+  background: #444;
+  border-color: #666;
+}
+
+body.dark-mode .edit-btn {
+  color: #ddd;
+}
+
+body.dark-mode .delete-btn {
+  color: #f28b82;
+}
+
+body.dark-mode .hint {
+  color: #bbb;
+}
+
+/* RESPONSIVE DESIGN */
+/* Small devices */
+@media (max-width: 480px) {
+  .app-container {
+    padding: 1.2rem;
+    max-width: 95%;
+  }
+
+  .app-container h1 {
+    font-size: 1.6rem;
+  }
+
+  .input-section {
+    flex-direction: column;
+  }
+
+  #task-input {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+
+  #add-task-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .task-list li {
+
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .delete-btn {
+    align-self: flex-end;
+  }
+}
+
+/* Medium devices */
+@media (max-width: 768px) {
+  .app-container {
+    max-width: 85%;
+  }
+
+  .app-container h1 {
+    font-size: 1.8rem;
+  }
+
+  #task-input {
+    font-size: 1rem;
+  }
+}
+
+/* Large Devices */
+@media (min-width: 1024px) {
+  .app-container {
+    max-width: 500px;
+  }
+}

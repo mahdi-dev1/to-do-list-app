@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="./favicon.png" type="image/x-icon">
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <div class="app-container">
+    <button id="dark-mode-toggle">
+      <span class="light-icon">☀️</span>
+      <span class="dark-icon">🌙</span>
+    </button>
+
+
+    <h1>🌟 To-Do List 🌟</h1>
+
+    <!-- Input Section -->
+    <div class="input-section">
+      <input type="text" id="task-input" placeholder="Add a new task..." autofocus />
+      <button id="add-task-btn">Add</button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <button class="filter-btn" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Hint to the User-->
+    <p id="hint" class="hint" style="display: none;">
+      💡 Tip: Click a task name to mark it as completed
+    </p>
+
+
+    <!-- Task List -->
+    <ul id="task-list" class="task-list"></ul>
+
+    <!-- Footer with Counter -->
+    <div class="footer">
+      <span id="task-counter">0 tasks left</span>
+    </div>
+  </div>
+  <!-- Favicon Attribution-->
+  <!-- <a href="https://www.flaticon.com/free-icons/productivity" title="productivity icons">Productivity icons created by
+    Freepik - Flaticon</a> -->
+  <script src="./js/script.js"></script>
+</body>
+
+</html>
